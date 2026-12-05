@@ -229,3 +229,7 @@ kafka_data/
 
 # Mac
 .DS_Store
+
+# Terraform
+
+terraform/.terraform/
