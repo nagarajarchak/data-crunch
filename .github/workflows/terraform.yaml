@@ -62,7 +62,7 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET }}
           aws-region: ap-south-1
 
-      - name: terraform init, validate, fmt and plan
+      - name: terraform apply
         run: |
           cd terraform
           terraform init

@@ -3,7 +3,7 @@ provider "aws" {
 }
 
 resource "aws_s3_bucket" "data-doodle-s3" {
-  bucket = "data-doodle"
+  bucket = "data-doodle-app"
 
   tags = {
     Environment = "dev"
