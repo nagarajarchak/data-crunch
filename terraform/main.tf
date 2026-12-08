@@ -2,8 +2,8 @@ provider "aws" {
   region = "ap-south-1"
 }
 
-resource "aws_s3_bucket" "data-crunch-s3" {
-  bucket = "data-crunch"
+resource "aws_s3_bucket" "data-doodle-s3" {
+  bucket = "data-doodle"
 
   tags = {
     Environment = "dev"
