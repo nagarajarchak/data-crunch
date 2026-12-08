@@ -39,6 +39,31 @@ jobs:
         run: |
           cd terraform
           terraform init
-          terraform validate          
-          terraform fmt
+          terraform validate
           terraform plan
+  deploy:
+    name: deploy services
+    needs: plan
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps: 
+      - name: checkout code
+        uses: actions/checkout@v7
+
+      - name: setup terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.3
+
+      - name: configure aws credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_KEY }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET }}
+          aws-region: ap-south-1
+
+      - name: terraform init, validate, fmt and plan
+        run: |
+          cd terraform
+          terraform init
+          terraform apply
