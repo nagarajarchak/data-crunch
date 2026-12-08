@@ -1,4 +1,5 @@
 name: data-doodle deployment
+
 on:
   workflow_dispatch:
   push:
@@ -11,3 +12,22 @@ on:
       - main
     paths: 
       - terraform/**
+
+jobs:
+  plan:
+    name: verify terraform plan
+    runs-on: ubuntu-latest
+    steps: 
+      - name: checkout code
+        uses: actions/checkout@v7
+
+      - name: setup terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.3
+
+      - name: terraform init
+        run: terraform init
+
+      - name: terraform plan
+        run: terraform plan
